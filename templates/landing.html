@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judiciary Chatbot - Your Intelligent Legal Assistant</title>
+    <meta name="description" content="AI-powered legal assistance to simplify judiciary queries and legal information access">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                once: true
+            });
+
+            // Theme management
+            const htmlElement = document.documentElement;
+            const savedTheme = localStorage.getItem('site-theme');
+            const themeToggle = document.getElementById('theme-toggle');
+            const moonIcon = document.getElementById('moon-icon');
+            const sunIcon = document.getElementById('sun-icon');
+
+            function updateThemeUI(isDark) {
+                moonIcon.classList.toggle('hidden', isDark);
+                sunIcon.classList.toggle('hidden', !isDark);
+            }
+
+            // Apply saved theme or default to dark
+            if (savedTheme === 'light') {
+                htmlElement.classList.remove('dark');
+                updateThemeUI(false);
+            } else {
+                htmlElement.classList.add('dark');
+                updateThemeUI(true);
+            }
+
+            // Theme toggle function
+            function toggleTheme() {
+                const isDark = htmlElement.classList.toggle('dark');
+                localStorage.setItem('site-theme', isDark ? 'dark' : 'light');
+                updateThemeUI(isDark);
+            }
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+
+            // Scroll progress indicator
+            const progressBar = document.querySelector('#progress-bar');
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                if (progressBar) progressBar.style.width = scrolled + '%';
+            });
+
+            // Sticky header
+            const header = document.querySelector('header');
+            const sticky = header.offsetTop;
+
+            window.onscroll = function() {
+                if (window.pageYOffset > sticky) {
+                    header.classList.add('sticky', 'top-0', 'z-50', 'backdrop-blur-lg', 'bg-white/80', 'dark:bg-gray-900/80');
+                } else {
+                    header.classList.remove('sticky', 'top-0', 'z-50', 'backdrop-blur-lg', 'bg-white/80', 'dark:bg-gray-900/80');
+                }
+            };
+        });
+        // Image slider functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            let currentSlide = 0;
+
+            function nextSlide() {
+                slides[currentSlide].classList.add('opacity-0');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.remove('opacity-0');
+            }
+
+            // Initialize first slide
+            slides.forEach((slide, index) => {
+                if (index !== 0) slide.classList.add('opacity-0');
+            });
+
+            // Change slide every 5 seconds
+            setInterval(nextSlide, 5000);
+
+        });
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors duration-300">
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1 z-50">
+        <div id="progress-bar" class="h-full bg-blue-500 transition-all duration-300"></div>
+    </div>
+   <!-- Header -->
+   <header class="py-4 px-6 transition-all duration-300">
+    <div class="container mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+            <!-- <img src="/api/placeholder/150/50" alt="Judiciary Chatbot Logo" class="h-10 hover:scale-105 transition-transform"> -->
+            <span class="font-bold text-xl hidden sm:inline">JudiciaryChatbot</span>
+        </div>
+        
+        <div class="flex items-center space-x-6">
+            <nav class="hidden md:flex space-x-6">
+                <a href="#Features" class="hover:text-blue-500 transition-colors">Features</a>
+                <a href="#how-it-works" class="hover:text-blue-500 transition-colors">How It Works</a>
+                <!-- <a href="#testimonials" class="hover:text-blue-500 transition-colors">Testimonials</a> -->
+            </nav>
+            
+            <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                <svg id="moon-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                </svg>
+                <svg id="sun-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+ <!-- Hero Section -->
+<div class="relative h-screen overflow-hidden">
+    <!-- Background Slides -->
+    <div class="absolute inset-0 w-full h-full">
+        <!-- Slide 3 - Digital Law Library Theme -->
+        <div class="slide absolute inset-0 transition-opacity duration-1000 ease-in-out">
+            <div class="w-full h-full relative animate-pulse-slow">
+                <!-- Background Image -->
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80')] bg-cover bg-center">
+                    <div class="absolute inset-0 bg-gradient-to-br from-gray-200/80 via-blue-700/50 to-gray-300/80 dark:from-gray-800/90 dark:via-blue-900/70 dark:to-gray-900/90"></div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+        <!-- Slide 1 - Modern Courthouse Theme -->
+        <div class="slide absolute inset-0 transition-opacity duration-1000 ease-in-out">
+            <div class="w-full h-full relative animate-pulse-slow">
+                <!-- Background Image -->
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80')] bg-cover bg-center">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-700/80 via-gray-100/50 to-blue-600/80 dark:from-blue-900/90 dark:via-gray-900/70 dark:to-blue-800/90"></div>
+                </div>
+                <!-- Overlay Pattern remains the same -->
+                <div class="absolute inset-0 opacity-20 dark:opacity-25">
+                    <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <pattern id="courthouse-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                        </pattern>
+                        <rect width="100" height="100" fill="url(#courthouse-grid)"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Slide 2 - Justice Scales Theme -->
+        <div class="slide absolute inset-0 transition-opacity duration-1000 ease-in-out">
+            <div class="w-full h-full relative animate-pulse-slow">
+                <!-- Background Image -->
+                <div class="absolute inset-0 bg-[url('https://t3.ftcdn.net/jpg/02/95/96/78/240_F_295967841_KHBjSkVVdeDup7pLTlg6o2wIYzMEiWqt.jpg')] bg-cover ">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-600/80 via-gray-200/50 to-blue-700/80 dark:from-blue-800/90 dark:via-gray-900/70 dark:to-blue-900/90"></div>
+                </div>
+            </div>
+        </div>
+    
+
+    <!-- Content -->
+    <div class="relative h-full flex items-center justify-center">
+        <div class="container mx-auto px-6 text-center">
+            <!-- Main Heading -->
+            <h1 class="text-4xl md:text-8xl font-bold text-gray-900 dark:text-white mb-6 transform transition-all duration-700 translate-y-0 opacity-100">
+                Your Legal Assistant
+                <span class="block text-5xl md:text-7xl text-blue-600 dark:text-blue-400">Powered by AI</span>
+            </h1>
+
+            <!-- Subheading -->
+            <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-200 mb-8 max-w-2xl mx-auto">
+                Navigate the complex world of law with intelligent assistance available 24/7. Get instant answers to your legal queries.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="/chatbot" class="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 rounded-full transition-colors duration-300 transform hover:scale-105">
+                    Get Started
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+                <a href="#how-it-works" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold py-4 px-8 rounded-full text-xl transition duration-300 inline-block border-2 border-blue-600 dark:border-blue-400 hover:border-blue-700 dark:hover:border-blue-300">
+                    Learn More
+                </a>
+            </div>
+
+            <!-- Scroll Indicator
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce-slow">
+                <svg class="w-6 h-6 text-gray-800 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div> -->
+        </div>
+    </div>
+</div>
+
+    <!-- Features Section -->
+<div id="Features" class="container mx-auto px-4 py-16 relative overflow-hidden">
+    <!-- Background gradient effect -->
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-50/30 to-gray-50/30 dark:from-blue-900/20 dark:to-gray-1000/20"></div>
+    
+    <div class="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto relative">
+        <!-- Card 1 -->
+        <div class="group hover:scale-105 transition-all duration-300">
+            <div class="relative bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg p-8 rounded-xl shadow-lg border border-white/20 dark:border-gray-700/20 hover:shadow-xl transition-all duration-300">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-50/10 to-purple-50/10 dark:from-blue-900/10 dark:to-purple-900/10 rounded-xl"></div>
+                <svg class="w-14 h-14 mx-auto mb-6 text-blue-500 animate-pulse-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <h2 class="text-2xl font-semibold mb-4 text-center text-gray-800 dark:text-white">Instant Answers</h2>
+                <ul class="text-gray-700 dark:text-gray-300 space-y-3">
+                    <li class="flex items-center">
+                        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        24/7 Legal Query Support
+                    </li>
+                    <li class="flex items-center">
+                        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        Quick and Precise Responses
+                    </li>
+                    <li class="flex items-center">
+                        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        Multi-Jurisdiction Coverage
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group hover:scale-105 transition-all duration-300 mt-4 md:mt-0">
+            <div class="relative bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg p-8 rounded-xl shadow-lg border border-white/20 dark:border-gray-700/20 hover:shadow-xl transition-all duration-300">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-50/10 to-purple-50/10 dark:from-blue-900/10 dark:to-purple-900/10 rounded-xl"></div>
+                <svg class="w-14 h-14 mx-auto mb-6 text-blue-500 animate-pulse-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <h2 class="text-2xl font-semibold mb-4 text-center text-gray-800 dark:text-white">Document Support</h2>
+                <ul class="text-gray-700 dark:text-gray-300 space-y-3">
+                    <li class="flex items-center">
+                        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        Legal Document Analysis
+                    </li>
+                    <li class="flex items-center">
+                        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        Secure File Upload
+                    </li>
+                    <li class="flex items-center">
+                        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        Confidential Processing
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group hover:scale-105 transition-all duration-300 mt-4 md:mt-0">
+            <div class="relative bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg p-8 rounded-xl shadow-lg border border-white/20 dark:border-gray-700/20 hover:shadow-xl transition-all duration-300">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-50/10 to-purple-50/10 dark:from-blue-900/10 dark:to-purple-900/10 rounded-xl"></div>
+                <svg class="w-14 h-14 mx-auto mb-6 text-blue-500 animate-pulse-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <h2 class="text-2xl font-semibold mb-4 text-center text-gray-800 dark:text-white">Reliable Information</h2>
+                <ul class="text-gray-700 dark:text-gray-300 space-y-3">
+                    <li class="flex items-center">
+                        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        Expert-Verified Answers
+                    </li>
+                    <li class="flex items-center">
+                        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        Up-to-Date Legal Insights
+                    </li>
+                    <li class="flex items-center">
+                        <span class="w-1.5 h-1.5 bg-blue-500 rounded-full mr-2"></span>
+                        Comprehensive Legal Coverage
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- How It Works Section -->
+<div id="how-it-works" class="container mx-auto px-4 py-20 relative">
+    <!-- Background gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br dark:text-blue-400"></div>
+    
+    <div class="relative">
+        <h2 class="text-4xl font-bold text-center mb-16 text-blue-600 dark:text-blue-400">
+            How Our Judiciary Chatbot Works
+            <div class="h-1 w-24 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Step 1 -->
+            <div class="group relative">
+                <div class="absolute inset-0 bg-blue-500 rounded-xl blur-md opacity-5 group-hover:opacity-10 transition-opacity duration-300"></div>
+                <div class="relative bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg p-8 rounded-xl shadow-lg border border-white/20 dark:border-gray-700/20 hover:shadow-xl transition-all duration-300 h-full">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-2xl font-bold text-blue-500 group-hover:scale-110 transition-transform duration-300">1</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-blue-500">Query Submission</h3>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Users can submit legal queries through our intuitive interface. The chatbot supports various types of legal questions across multiple jurisdictions.
+                    </p>
+                    <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <svg class="w-6 h-6 text-blue-500 animate-bounce-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="group relative mt-8 md:mt-12">
+                <div class="absolute inset-0 bg-blue-500 rounded-xl blur-md opacity-5 group-hover:opacity-10 transition-opacity duration-300"></div>
+                <div class="relative bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg p-8 rounded-xl shadow-lg border border-white/20 dark:border-gray-700/20 hover:shadow-xl transition-all duration-300 h-full">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-2xl font-bold text-blue-500 group-hover:scale-110 transition-transform duration-300">2</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-blue-500">AI-Powered Analysis</h3>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Our advanced AI processes the query, cross-referencing extensive legal databases to provide accurate, context-aware responses.
+                    </p>
+                    <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <svg class="w-6 h-6 text-blue-500 animate-pulse-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="group relative mt-8 md:mt-24">
+                <div class="absolute inset-0 bg-blue-500 rounded-xl blur-md opacity-5 group-hover:opacity-10 transition-opacity duration-300"></div>
+                <div class="relative bg-white/60 dark:bg-gray-800/60 backdrop-blur-lg p-8 rounded-xl shadow-lg border border-white/20 dark:border-gray-700/20 hover:shadow-xl transition-all duration-300 h-full">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-2xl font-bold text-blue-500 group-hover:scale-110 transition-transform duration-300">3</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-blue-500">Comprehensive Response</h3>
+                    </div>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Receive detailed, easy-to-understand legal insights, complete with relevant citations and contextual explanations.
+                    </p>
+                    <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <svg class="w-6 h-6 text-blue-500 animate-bounce-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="bg-gradient-to-b from-transparent to-gray-50 dark:from-transparent dark:to-gray-900 pt-8 border-t border-gray-200 dark:border-gray-700">
+    <div class="container mx-auto px-4 py-20 text-center">
+        <!-- Main CTA Content -->
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-blue-600 dark:text-blue-400 leading-tight">
+                Ready to Simplify Your Legal Journey?
+            </h2>
+            
+            <!-- Subheading -->
+            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-8">
+                Get expert legal guidance powered by AI. Start your consultation in minutes.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="/chatbot" 
+                class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold py-4 px-8 rounded-full text-xl transition duration-300 inline-block border-2 border-blue-600 dark:border-blue-400 hover:border-blue-700 dark:hover:border-blue-300">
+                Start Your Free Consultation
+                </a>
+            
+            </div>
+
+            <!-- Trust Indicators -->
+            <div class="mt-12 flex justify-center items-center space-x-8 text-gray-500 dark:text-gray-400">
+                <div class="flex items-center">
+                    <span class="mr-2">✓</span>
+                    <span>No Credit Card Required</span>
+                </div>
+                <div class="flex items-center">
+                    <span class="mr-2">🔒</span>
+                    <span>Secure & Confidential</span>
+                </div>
+                <div class="flex items-center">
+                    <span class="mr-2">⚡</span>
+                    <span>Instant Access</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="bg-gray-100 dark:bg-gray-800 py-12 border-t border:gray-200 dark:border-gray-700">
+        <div class="container mx-auto px-4">
+            <!-- Main Footer Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
+                <!-- About Section -->
+                <div>
+                    <h3 class="text-gray-800 dark:text-gray-200 font-semibold text-lg mb-4">About Judiciary Chatbot</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Empowering legal accessibility through AI-powered assistance and guidance.</p>
+                </div>
+    
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-gray-800 dark:text-gray-200 font-semibold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/help" class="text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 text-sm transition-colors duration-200">Help Center</a></li>
+                        <li><a href="/privacy" class="text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 text-sm transition-colors duration-200">Privacy Policy</a></li>
+                        <li><a href="/terms" class="text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 text-sm transition-colors duration-200">Terms of Service</a></li>
+                    </ul>
+                </div>
+    
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-gray-800 dark:text-gray-200 font-semibold text-lg mb-4">Contact</h3>
+                    <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
+                        <li class="flex items-center">
+                            <span>Email: support@judiciary-chatbot.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span>Phone: (555) 123-4567</span>
+                        </li>
+                    </ul>
+                </div>
+    
+                <!-- Social Links -->
+                <div>
+                    <h3 class="text-gray-800 dark:text-gray-200 font-semibold text-lg mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-200">
+                            LinkedIn
+                        </a>
+                        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors duration-200">
+                            Twitter
+                        </a>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Copyright Section -->
+            <div class="pt-8 border-t border-gray-200 dark:border-gray-700">
+                <p class="text-center text-gray-600 dark:text-gray-400 text-sm">
+                    © 2025 Judiciary Chatbot. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

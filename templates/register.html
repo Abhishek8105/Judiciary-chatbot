@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judiciary Chatbot - Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const confirm_passwordInput = document.getElementById('confirm_password');
+            const toggleIcon = document.getElementById('passwordToggle');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                confirm_passwordInput.type = 'text';
+                toggleIcon.textContent = '👁️';
+            } else {
+                passwordInput.type = 'password';
+                confirm_passwordInput.type = 'password';
+                toggleIcon.textContent = '🙈';
+            }
+        }
+
+        function validateClientSideForm(event) {
+            event.preventDefault();  // Prevent form submission by default
+            const fullName = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const confirm_password = document.getElementById('confirm_password');
+            const userRole = document.getElementById('userRole');
+            const termsAgreement = document.getElementById('termsAgreement');
+
+            document.querySelectorAll('.error-message').forEach(el => el.remove());
+
+            let isValid = true;
+
+            if (!fullName.value.trim()) {
+                displayError(fullName, 'Full name is required');
+                isValid = false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim()) {
+                displayError(email, 'Email is required');
+                isValid = false;
+            } else if (!emailRegex.test(email.value)) {
+                displayError(email, 'Invalid email format');
+                isValid = false;
+            }
+
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            if (!password.value) {
+                displayError(password, 'Password is required');
+                isValid = false;
+            } else if (!passwordRegex.test(password.value)) {
+                displayError(password, 'Password must be 8+ chars, include uppercase, lowercase, number & special char');
+                isValid = false;
+            }
+
+            if (password.value !== confirm_password.value) {
+                displayError(confirm_password, 'Passwords do not match');
+                isValid = false;
+            }
+
+            if (!userRole.value) {
+                displayError(userRole, 'Please select a user role');
+                isValid = false;
+            }
+
+            if (!termsAgreement.checked) {
+                displayError(termsAgreement, 'You must agree to the terms');
+                isValid = false;
+            }
+
+            if (isValid) {
+                event.target.submit();  // Submit the form if valid
+            }
+
+            return isValid;
+        }
+
+        function displayError(element, message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.textContent = message;
+            errorDiv.className = 'error-message text-red-400 text-xs mt-1';
+            element.parentNode.insertBefore(errorDiv, element.nextSibling);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const profileInput = document.getElementById('profilePicture');
+            const fileNameSpan = document.getElementById('fileName');
+            if (profileInput) {
+                profileInput.addEventListener('change', () => {
+                    fileNameSpan.textContent = profileInput.files.length > 0 ? profileInput.files[0].name : 'No file chosen';
+                });
+            }
+        });
+    </script>
+</head>
+<body class="bg-gray-900 text-gray-100 flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-md bg-gray-800 p-8 rounded-lg shadow-2xl border border-gray-700">
+        <h2 class="text-3xl font-bold text-center text-blue-400 mb-6">
+            Create Judiciary Chatbot Account
+        </h2>
+        
+        <form method="POST" onsubmit="return validateClientSideForm(event)" action="{{ url_for('register') }}" enctype="multipart/form-data" class="space-y-4">
+
+            <!-- Full Name Input -->
+            <div>
+                <label for="fullName" class="block text-sm font-medium text-gray-300 mb-2">
+                    Full Name
+                </label>
+                <input 
+                    type="text" 
+                    id="fullName" 
+                    name="fullName"  
+                    class="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+            </div>
+
+            <!-- Email Input -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">
+                    Email
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email"  
+                    class="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+            </div>
+
+            <!-- User Role Input -->
+            <div>
+                <label for="userRole" class="block text-sm font-medium text-gray-300 mb-2">
+                    User Role
+                </label>
+                <select 
+                    id="userRole" 
+                    name="userRole"  
+                    class="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                    <option value="" class="bg-gray-800">Select Role</option>
+                    <option value="lawyer" class="bg-gray-800">Lawyer</option>
+                    <option value="client" class="bg-gray-800">Client</option>
+                    <option value="judge" class="bg-gray-800">Judge</option>
+                    <option value="admin" class="bg-gray-800">Court Administrator</option>
+                </select>
+            </div>
+
+            <!-- Password Input -->
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-300 mb-2">
+                    Password
+                </label>
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password"  
+                        class="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10"
+                    >
+                    <button 
+                        type="button" 
+                        onclick="togglePasswordVisibility()" 
+                        class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-400 hover:text-gray-200"
+                        id="passwordToggle"
+                    >
+                        🙈
+                    </button>
+                </div>
+            </div>
+
+            <!-- Confirm Password Input -->
+            <div>
+                <label for="confirm_password" class="block text-sm font-medium text-gray-300 mb-2">
+                    Confirm Password
+                </label>
+                <input 
+                    type="password" 
+                    id="confirm_password" 
+                    name="confirm_password"  
+                    class="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+            </div>
+
+            <!-- Terms Agreement -->
+            <div class="flex items-center">
+                <input 
+                    type="checkbox" 
+                    id="termsAgreement" 
+                    name="termsAgreement"  
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-600 rounded bg-gray-700"
+                >
+                <label 
+                    for="termsAgreement" 
+                    class="ml-2 block text-sm text-gray-300"
+                >
+                    I agree to the 
+                    <a 
+                        href="#" 
+                        class="text-blue-400 hover:text-blue-300 hover:underline"
+                        target="_blank"
+                    >
+                        Terms and Conditions
+                    </a>
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+                type="submit" 
+                class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors"
+            >
+                Register
+            </button>
+        </form>
+
+        <!-- Login Link -->
+        <div class="text-center mt-4">
+            <p class="text-sm text-gray-400">
+                Already have an account? 
+                <a 
+                    href="{{ url_for('login') }}"  
+                    class="text-blue-400 hover:text-blue-300"
+                >
+                    Login
+                </a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
